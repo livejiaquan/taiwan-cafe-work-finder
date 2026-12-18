@@ -82,7 +82,7 @@ function EvidenceGrid() {
 }
 
 function NextStep() {
-  return <aside className="next-step" aria-labelledby="next-step-title"><div className="next-step__icon"><Icon name="refresh" size={24} /></div><div><p className="eyebrow">正在進行</p><h2 id="next-step-title">三間分店的私人驗證作業預檢</h2><p>先測試實地觀察、來源授權與每月更新是否能長期維持。通過後才會建立公開搜尋。</p></div><a href="https://github.com/livejiaquan/taiwan-cafe-work-finder/blob/feat/verified-trust-slice/docs/research/2026-08-11-mvp-browse-find-readiness.md" className="secondary-button">查看方法 <Icon name="arrow" size={18} /></a></aside>
+  return <aside className="next-step" aria-labelledby="next-step-title"><div className="next-step__icon"><Icon name="refresh" size={24} /></div><div><p className="eyebrow">正在進行</p><h2 id="next-step-title">三間分店的私人驗證作業預檢</h2><p>先測試實地觀察、來源授權與每月更新是否能長期維持。通過後才會建立公開搜尋。</p><p className="next-step__follow"><a className="text-link" href="https://github.com/livejiaquan/taiwan-cafe-work-finder/commits/feat/verified-trust-slice">追蹤進度 <Icon name="arrow" size={16} /></a><span>有更新時會出現在這裡</span></p></div><a href="https://github.com/livejiaquan/taiwan-cafe-work-finder/blob/feat/verified-trust-slice/docs/research/2026-08-11-mvp-browse-find-readiness.md" className="secondary-button">查看方法 <Icon name="arrow" size={18} /></a></aside>
 }
 
 export function App() {
@@ -93,7 +93,7 @@ export function App() {
     <header className="site-header"><a className="brand" href="#top" aria-label="台灣生活資料誌 TAIWAN FIELD NOTES：工作咖啡廳搜尋首頁"><span className="brand-mark" aria-hidden="true"><span /></span><span><strong>台灣生活資料誌</strong><small>TAIWAN FIELD NOTES</small></span></a><p className="site-name">工作咖啡廳搜尋</p><button className="header-action" onClick={() => setNotice(true)}><Icon name="shield" size={17} />資料原則</button></header>
     {notice && <div className="toast" role="status"><Icon name="check" size={18} />不展示未通過公開門檻的候選資料。<button aria-label="關閉通知" onClick={() => setNotice(false)}><Icon name="x" size={17} /></button></div>}
     <main id="main-content">
-      <section id="top" className="hero"><div className="hero__copy"><p className="hero-kicker"><span />大台北・單人專注工作</p><h1><span className="hero__title-line">今天要工作，</span><br /><span className="hero__title-line">先確認它真的適合。</span></h1><p className="hero__lede">一個以證據與新鮮度為優先的工作咖啡廳搜尋。插座、Wi‑Fi、安靜度與營業狀態，都不該只是舊印象。</p><p className="hero__glance"><strong>目前 {currentStatus.verified} 間可公開推薦</strong>・最後評估 {currentStatus.updatedISO}{heroStale.label && <span className={`stale-note${heroStale.stale ? ' stale-note--warn' : ''}`}>（{heroStale.label}）</span>}<br />下一步：三間分店的私人驗證預檢</p><a className="primary-button primary-button--active" href="#data-status-title">查看目前狀態 <Icon name="arrow" /></a></div><StatusCard /></section>
+      <section id="top" className="hero"><div className="hero__copy"><p className="hero-kicker"><span />大台北・單人專注工作</p><h1><span className="hero__title-line">今天要工作，</span><br /><span className="hero__title-line">先確認它真的適合。</span></h1><p className="hero__lede">一個以證據與新鮮度為優先的工作咖啡廳搜尋。插座、Wi‑Fi、安靜度與營業狀態，都不該只是舊印象。</p><p className="hero__glance"><strong>目前 {currentStatus.verified} 間可公開推薦</strong>・最後評估 {currentStatus.updatedISO}{heroStale.label && <span className={`stale-note${heroStale.stale ? ' stale-note--warn' : ''}`}>（{heroStale.label}）</span>}<span className="hero__glance-next">下一步：三間分店的私人驗證預檢</span></p><a className="primary-button primary-button--active" href="#data-status-title">查看目前狀態 <Icon name="arrow" /></a></div><StatusCard /></section>
       <FinderControls />
       <EvidenceGrid />
       <NextStep />
