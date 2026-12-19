@@ -20,9 +20,16 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 }
 
 const currentStatus = {
-  updated: '2026 年 8 月 11 日',
+  updatedISO: '2026-08-11',
   verified: 0,
   scope: '大台北',
+  next: '三間分店的私人驗證預檢',
+}
+
+function staleness() {
+  const days = Math.floor((Date.now() - new Date(`${currentStatus.updatedISO}T00:00:00+08:00`).getTime()) / 86400000)
+  const months = Math.floor(days / 30)
+  return { days, label: months >= 1 ? `已 ${months} 個月未更新` : days >= 7 ? `已 ${Math.floor(days / 7)} 週未更新` : '', stale: days > 90 }
 }
 
 function StateChip({ children, tone = 'olive' }: { children: ReactNode; tone?: 'olive' | 'ochre' | 'teal' }) {
@@ -30,19 +37,19 @@ function StateChip({ children, tone = 'olive' }: { children: ReactNode; tone?: '
 }
 
 function StatusCard() {
+  const stale = staleness()
   return <section className="status-card" aria-labelledby="data-status-title">
-    <div className="status-card__top">
-      <div>
-        <p className="eyebrow">公開資料狀態</p>
-        <h2 id="data-status-title">尚無可安全推薦的店家</h2>
-      </div>
+    <div className="card-head">
+      <p className="eyebrow">公開資料狀態</p>
       <StateChip tone="ochre">等待實地驗證</StateChip>
     </div>
+    <h2 id="data-status-title">尚無可安全推薦的店家</h2>
     <p className="status-card__body">目前資料尚未通過分店、營業與工作條件的公開驗證門檻；我們不把舊來源或探索資料當作今日推薦。</p>
     <dl className="status-stats">
       <div><dt>可公開推薦</dt><dd>{currentStatus.verified}<span> 間</span></dd></div>
       <div><dt>資料範圍</dt><dd>{currentStatus.scope}</dd></div>
-      <div><dt>最後評估</dt><dd className="status-stats__date">{currentStatus.updated}</dd></div>
+      <div><dt>最後評估</dt><dd className="status-stats__date">{currentStatus.updatedISO.replaceAll('-', '/')}{stale.label && <span className={`stale-note${stale.stale ? ' stale-note--warn' : ''}`}>{stale.stale && <Icon name="clock" size={14} />}{stale.label}</span>}</dd></div>
+      <div className="status-stats__next"><dt>下一步</dt><dd>{currentStatus.next}</dd></div>
     </dl>
     <a className="text-link" href="https://github.com/livejiaquan/taiwan-cafe-work-finder/blob/feat/verified-trust-slice/docs/data-publication-contract.md">閱讀驗證標準 <Icon name="arrow" size={16} /></a>
   </section>
@@ -50,16 +57,16 @@ function StatusCard() {
 
 function FinderControls() {
   return <section className="finder" aria-labelledby="finder-title">
-    <div className="finder__heading"><div><p className="eyebrow">找到真正適合工作的地方</p><h2 id="finder-title">從證據開始，而非猜測</h2></div><StateChip>尚未啟用</StateChip></div>
+    <div className="card-head"><p className="eyebrow">找到真正適合工作的地方</p><StateChip>尚未啟用</StateChip></div><h2 id="finder-title">從證據開始，而非猜測</h2>
     <p>店家資料通過公開門檻後，這裡會優先顯示插座、Wi‑Fi、安靜度、營業與每項條件的證據狀態。</p>
-    <form className="filter-bar" aria-label="工作咖啡廳篩選（資料尚未開放）">
+    <form className="filter-bar" aria-label="工作咖啡廳篩選（資料尚未開放）" aria-describedby="filter-disabled-note">
       <label className="search-field"><Icon name="search" /><span className="sr-only">搜尋地區或店名</span><input disabled placeholder="搜尋地區或店名" /></label>
       <button type="button" disabled><Icon name="plug" />需要插座</button>
       <button type="button" disabled><Icon name="wifi" />穩定 Wi‑Fi</button>
       <button type="button" disabled><Icon name="clock" />安靜工作</button>
       <button type="submit" className="primary-button" disabled>開始尋找 <Icon name="arrow" /></button>
     </form>
-    <p className="disabled-note"><Icon name="shield" size={17} />篩選會在至少 10 間、2–3 個行政區的店家完成公開驗證後啟用。</p>
+    <p className="disabled-note" id="filter-disabled-note"><Icon name="shield" size={17} />篩選會在至少 10 間、2–3 個行政區的店家完成公開驗證後啟用。</p>
   </section>
 }
 
@@ -70,18 +77,29 @@ function EvidenceGrid() {
     ['安靜度', '以單人專注工作為判準，並標示觀察時間', 'clock'],
     ['營業狀態', '分店級別的近期營業佐證', 'calendar'],
   ] as const
-  return <section className="evidence-section" aria-labelledby="evidence-title"><div className="section-heading"><p className="eyebrow">工作判斷的四個關鍵</p><h2 id="evidence-title">每個答案，都要看得到依據</h2><p>來源、觀察日期與新鮮度會和條件本身一起顯示。</p></div><div className="evidence-grid">{items.map(([title, detail, icon]) => <article key={title} className="evidence-card"><span className="evidence-card__icon"><Icon name={icon} /></span><h3>{title}</h3><p>{detail}</p><span className="evidence-card__status"><Icon name="check" size={15} />驗證後公開</span></article>)}</div></section>
+  return <section className="evidence-section" aria-labelledby="evidence-title"><div className="section-heading"><p className="eyebrow">工作判斷的四個關鍵</p><h2 id="evidence-title">每個答案，都要看得到依據</h2><p>來源、觀察日期與新鮮度會和條件本身一起顯示，驗證後才會公開。</p></div><div className="evidence-grid">{items.map(([title, detail, icon]) => <article key={title} className="evidence-card"><span className="evidence-card__icon"><Icon name={icon} /></span><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
 }
 
 function NextStep() {
-  return <aside className="next-step" aria-labelledby="next-step-title"><div className="next-step__icon"><Icon name="refresh" size={24} /></div><div><p className="eyebrow">正在進行</p><h2 id="next-step-title">三間分店的私人驗證作業預檢</h2><p>先測試實地觀察、來源授權與每月更新是否能長期維持。通過後才會建立公開搜尋。</p></div><a href="https://github.com/livejiaquan/taiwan-cafe-work-finder/blob/feat/verified-trust-slice/docs/research/2026-08-11-mvp-browse-find-readiness.md" className="secondary-button">查看方法 <Icon name="arrow" size={18} /></a></aside>
+  return <aside className="next-step" aria-labelledby="next-step-title">
+    <div className="next-step__icon"><Icon name="refresh" size={24} /></div>
+    <div className="next-step__text">
+      <p className="eyebrow">正在進行</p>
+      <h2 id="next-step-title">三間分店的私人驗證作業預檢</h2>
+      <p>先測試實地觀察、來源授權與每月更新是否能長期維持。通過後才會建立公開搜尋。</p>
+    </div>
+    <div className="next-step__actions">
+      <a href="https://github.com/livejiaquan/taiwan-cafe-work-finder/blob/feat/verified-trust-slice/docs/research/2026-08-11-mvp-browse-find-readiness.md" className="light-button">查看方法 <Icon name="arrow" size={18} /></a>
+      <p className="next-step__follow">有更新時會出現在這裡：<a href="https://github.com/livejiaquan/taiwan-cafe-work-finder/commits/feat/verified-trust-slice">追蹤進度 <Icon name="arrow" size={14} /></a></p>
+    </div>
+  </aside>
 }
 
 export function App() {
   const [notice, setNotice] = useState(false)
   return <div className="page-shell">
     <a className="skip-link" href="#main-content">跳到主要內容</a>
-    <header className="site-header"><a className="brand" href="#top" aria-label="台灣生活資料誌：工作咖啡廳搜尋首頁"><span className="brand-mark" aria-hidden="true"><span /></span><span><strong>台灣生活資料誌</strong><small>TAIWAN FIELD NOTES</small></span></a><p className="site-name">工作咖啡廳搜尋</p><button className="header-action" onClick={() => setNotice(true)}><Icon name="shield" size={17} />資料原則</button></header>
+    <header className="site-header"><a className="brand" href="#top" aria-label="台灣生活資料誌 TAIWAN FIELD NOTES：工作咖啡廳搜尋首頁"><span className="brand-mark" aria-hidden="true"><span /></span><span><strong>台灣生活資料誌</strong><small>TAIWAN FIELD NOTES</small></span></a><p className="site-name">工作咖啡廳搜尋</p><button className="header-action" onClick={() => setNotice(true)}><Icon name="shield" size={17} />資料原則</button></header>
     {notice && <div className="toast" role="status"><Icon name="check" size={18} />不展示未通過公開門檻的候選資料。<button aria-label="關閉通知" onClick={() => setNotice(false)}><Icon name="x" size={17} /></button></div>}
     <main id="main-content">
       <section id="top" className="hero"><div className="hero__copy"><p className="hero-kicker"><span />大台北・單人專注工作</p><h1><span className="hero__title-line">今天要工作，</span><br /><span className="hero__title-line">先確認它真的適合。</span></h1><p className="hero__lede">一個以證據與新鮮度為優先的工作咖啡廳搜尋。插座、Wi‑Fi、安靜度與營業狀態，都不該只是舊印象。</p><a className="primary-button primary-button--active" href="#data-status-title">查看目前狀態 <Icon name="arrow" /></a></div><StatusCard /></section>
