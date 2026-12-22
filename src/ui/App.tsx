@@ -85,7 +85,7 @@ function NextStep() {
     <div className="next-step__icon"><Icon name="refresh" size={24} /></div>
     <div className="next-step__text">
       <p className="eyebrow">正在進行</p>
-      <h2 id="next-step-title">三間分店的私人驗證作業預檢</h2>
+      <h2 id="next-step-title">三間分店的私人驗證預檢</h2>
       <p>先測試實地觀察、來源授權與每月更新是否能長期維持。通過後才會建立公開搜尋。</p>
     </div>
     <div className="next-step__actions">

@@ -72,10 +72,13 @@ h1 { max-width: 700px; margin-bottom: 24px; font-size: clamp(42px, 4.6vw, 64px);
 .finder h2 { margin-bottom: 12px; }
 .finder > p { max-width: 620px; margin-bottom: 0; color: #536059; font: 400 14px/1.7 "Noto Sans TC", sans-serif; }
 .filter-bar { display: flex; gap: 8px; margin-top: 24px; }
+.search-field:has(input:disabled) { background: #eef1ea; border-color: #d3d9cf; color: #5f6b64; cursor: not-allowed; }
 .search-field { display: flex; flex: 1 1 220px; align-items: center; gap: 8px; min-width: 160px; min-height: 56px; padding: 0 16px; background: #f9faf6; border: 1px solid var(--line-field); border-radius: var(--radius-control); color: #5f6b64; }
 .search-field input { width: 100%; min-height: 54px; border: 0; color: #4f5c55; background: transparent; outline: none; }
 .filter-bar button:not(.primary-button) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 16px; color: #55625b; background: #f2f4ee; border: 1px solid var(--line-field); border-radius: var(--radius-control); white-space: nowrap; }
 .filter-bar button:disabled, .search-field input:disabled { opacity: 1; cursor: not-allowed; }
+.filter-bar button:not(.primary-button):disabled { color: #55625b; background: #e9ede5; border-color: #d3d9cf; border-style: dashed; }
+.search-field input:disabled { color: #55625b; -webkit-text-fill-color: #55625b; }
 .filter-bar .primary-button { min-height: 56px; color: #44534b; background: #d6ddd3; border-color: #c0c9bd; white-space: nowrap; cursor: not-allowed; }
 .disabled-note { display: flex; align-items: flex-start; gap: 8px; margin: 16px 0 0 !important; color: #5e6963 !important; font-size: 12px !important; line-height: 1.6 !important; }
 .disabled-note .icon { margin-top: 2px; }
@@ -96,7 +99,7 @@ h1 { max-width: 700px; margin-bottom: 24px; font-size: clamp(42px, 4.6vw, 64px);
 /* 下一步 */
 .next-step { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; margin-bottom: 80px; padding: 32px; border: 1px solid transparent; color: #f5f4ec; border-radius: var(--radius-card); background: #17382f; }
 .next-step__icon { color: #e4cf9d; background: #315247; }
-.next-step .eyebrow { margin-bottom: 8px; color: #cfb270; }
+.next-step .eyebrow { margin-bottom: 8px; color: #d9bf80; font-family: inherit; font-size: 12px; line-height: normal; font-weight: 700; letter-spacing: .1em; }
 .next-step h2 { margin-bottom: 8px; font-size: 20px; }
 .next-step p { margin: 0; color: #cbd5cd; font: 400 13px/1.65 "Noto Sans TC", sans-serif; }
 .next-step__actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
@@ -114,7 +117,6 @@ h1 { max-width: 700px; margin-bottom: 24px; font-size: clamp(42px, 4.6vw, 64px);
 
 @media (max-width: 880px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding: 56px 0; }
-  .status-card { max-width: 610px; }
   .filter-bar { flex-wrap: wrap; }
   .filter-bar .primary-button { flex: 1; }
   .evidence-grid { grid-template-columns: repeat(2, 1fr); }
@@ -130,14 +132,19 @@ h1 { max-width: 700px; margin-bottom: 24px; font-size: clamp(42px, 4.6vw, 64px);
   .header-action { margin-left: auto; padding: 0 4px; }
   .toast { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); animation-name: enter-up; }
   main { padding: 0 20px; }
-  .hero { gap: 32px; padding: 40px 0 56px; }
-  h1 { margin-bottom: 16px; font-size: clamp(30px, 9.6vw, 38px); }
-  .hero__lede { margin-bottom: 0; font-size: 16px; }
+  .hero { gap: 28px; padding: 32px 0 56px; }
+  .hero-kicker { margin-bottom: 10px; }
+  h1 { margin-bottom: 14px; font-size: clamp(30px, 9.6vw, 38px); line-height: 1.17; }
+  .hero__lede { margin-bottom: 0; font-size: 16px; line-height: 1.7; }
   .hero .primary-button { display: none; }
   h2 { font-size: 24px; }
-  .status-card { padding: 24px; }
+  .status-card { padding: 22px; }
   .status-card h2 { font-size: 24px; }
-  .status-card__body { margin: 12px 0 16px; }
+  .status-card__body { margin: 10px 0 14px; line-height: 1.7; }
+  .status-stats { margin-bottom: 4px; }
+  .status-stats > div { padding: 11px 0; }
+  .status-stats dd { margin-top: 2px; }
+  .card-head { margin-bottom: 8px; }
   .finder { padding: 56px 0; }
   .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); }
   .filter-bar button:not(.primary-button) { flex-direction: column; gap: 4px; height: 56px; padding: 0 4px; font-size: 12px; line-height: 16px; }
