@@ -48,7 +48,7 @@ function StatusCard() {
     <dl className="status-stats">
       <div><dt>可公開推薦</dt><dd>{currentStatus.verified}<span> 間</span></dd></div>
       <div><dt>資料範圍</dt><dd>{currentStatus.scope}</dd></div>
-      <div><dt>最後評估</dt><dd className="status-stats__date">{currentStatus.updatedISO.replaceAll('-', '/')}{stale.label && <span className={`stale-note${stale.stale ? ' stale-note--warn' : ''}`}>{stale.stale && <Icon name="clock" size={14} />}{stale.label}</span>}</dd></div>
+      <div><dt>最後評估</dt><dd className="status-stats__date"><span className="status-stats__date-text">{currentStatus.updatedISO.replaceAll('-', '/')}</span>{stale.label && <span className={`stale-note${stale.stale ? ' stale-note--warn' : ''}`}>{stale.stale && <Icon name="clock" size={14} />}{stale.label}</span>}</dd></div>
       <div className="status-stats__next"><dt>下一步</dt><dd>{currentStatus.next}</dd></div>
     </dl>
     <a className="text-link" href="https://github.com/livejiaquan/taiwan-cafe-work-finder/blob/feat/verified-trust-slice/docs/data-publication-contract.md">閱讀驗證標準 <Icon name="arrow" size={16} /></a>
